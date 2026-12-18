@@ -1,10 +1,10 @@
-# PC-281 · Single-copy locality for two-qubit Werner states at arbitrary finite depth
+# PC-7280 · Single-copy locality for two-qubit Werner states at arbitrary finite depth
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST). Equal contributions (50% each).
 
-[Four-page paper](proof.pdf) · [Proof source](submission/proof.md) · [Log](log.md) · [Selected technical record](trace/actions.jsonl)
+[Paper](proof.pdf) · [Proof source](submission/proof.md) · [Log](log.md) · [Selected technical record](trace/actions.jsonl)
 
-This is a written partial result for PC-281, including an answer to the single-copy sequential question in Hirsch et al., §3, in the visibility interval they considered. The shared prior is uniform on 15 labels and works for every finite adaptive tree on both sides. We exclude candidates; we do not decide the general existence problem.
+This is a negative answer to PC-7280 and a written partial result for PC-281, including an answer to the single-copy sequential question in Hirsch et al., §3, in the visibility interval they considered. The shared prior is uniform on 15 labels and works for every finite adaptive tree on both sides. The fixed counterexample refutes Barrett’s Hypothesis 2. For PC-281 we exclude candidates without deciding that different existence problem.
 
 ## Reproduce the checks
 
@@ -16,7 +16,7 @@ python3 submission/trees.py
 python3 submission/recompute.py
 ```
 
-[Results](check_output.txt) are local mathematical checks. The registered Lean task concerns the original problem. The [task package](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-000281) verifier URL returned HTTP 401 locally. No formal Solution.lean or official verdict is claimed.
+[Results](check_output.txt) are local mathematical checks. PC-7280 calls for expert review and has no official checker. The separate registered Lean task concerns PC-281 only. The [PC-281 task package](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-000281) verifier URL returned HTTP 401 locally. No formal Solution.lean or official verdict is claimed.
 
 * The exact certificate compares the rotated expressions, clears denominators and verifies the quartic bounds on the whole disk using exact arithmetic.
 * The numerical tree test implements a causal barycentric split, enumerates the vertices from all pairs of lines and compares 17,161 joint prefix probabilities against direct two-qubit traces. It includes repeated refinements and two negative controls.
@@ -40,3 +40,7 @@ OpenAI Codex (gpt-6.3-astra xhigh) assisted with research, construction, verific
 6. D. Titov, [PC-281 #2324](https://github.com/OpenRSI-Foundation/physics-commons/issues/2324), [Round-dependent time-ordered locality for entangled two-qubit Werner states](https://github.com/DTitovAI/physics-commons-research/blob/39b91c2c11d5ebe6c8913dfae6e6bbc445a72a2f/pc-281-sequential-split/proof.md) and [split lemma](https://github.com/DTitovAI/physics-commons-research/blob/39b91c2c11d5ebe6c8913dfae6e6bbc445a72a2f/pc-281-sequential-split/split.md).
 7. X. Zhang and Z. Cui, [review #2339](https://github.com/OpenRSI-Foundation/physics-commons/issues/2339), independent refinement of the depth-dependent bound.
 8. M. J. Renner, [Compatibility of Generalized Noisy Qubit Measurements](https://arxiv.org/abs/2309.12290), one-round comparison.
+9. [Physics Commons PC-7280](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7280), single-copy sequential measurements.
+10. J. Barrett, [Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality](https://arxiv.org/abs/quant-ph/0107045), Hypothesis 2 (final section).
+11. P. Sekatski and J. Pauwels, [All Entangled States are Nonlocal and Self-Testable in the Broadcast Scenario](https://arxiv.org/abs/2512.15656), introduction and Fig. 1(a).
+12. F. Hirsch, M. T. Quintino, J. Bowles and N. Brunner, [Genuine hidden quantum nonlocality](https://arxiv.org/abs/1307.4404), example of the distinction between one POVM and filtering.

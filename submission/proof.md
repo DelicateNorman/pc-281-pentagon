@@ -1,7 +1,9 @@
 # A time-ordered local model for entangled Werner states at every finite depth
 
 **Xinglang Zhang** (Independent Researcher) and **Zhiqing Cui** (HKUST)\
-Physics Commons PC-281 / Partial solution / 18 December 2026
+Physics Commons PC-7280 / Negative answer / 18 December 2026
+
+**Answer to PC-7280 [9]: no.** The fixed entangled mixed state at visibility $37/100$ below is a counterexample to Barrett’s Hypothesis 2 [10]. The same theorem gives a partial exclusion for the different existence question PC-281. See §6 for precise scope and continuous outcomes.
 
 ## 1. Result
 
@@ -153,6 +155,24 @@ $$
 $$
 In rows 1 and 2 this is a positive quadratic by $(|L_3|+1)^2<4L_4(L_2-10^5)$. In row 0 it is concave and at both endpoints $q=-0.44,1.56$ its lower bound $L_2-10^5+L_3 q-|q|+L_4 q^2$ is positive. This proves (6) everywhere, including the rim of the disk. The companion certificate script checks the exact identities and rational enclosures. Separate instrument simulations test the representation and the recursion, not the universal quantifier.
 
+## 6. The quantifiers in PC-7280
+
+**Counterexample.** Take the fixed mixed state $\rho_{37/100}$. Its three smaller eigenvalues are $63/400$ and its remaining eigenvalue is $211/400$; its partial transpose has eigenvalue $-11/400$. Theorem 1 gives a single prior and a causal rule for arbitrary finite depths. Thus the answer to [9] is **no**. This refutes Barrett's Hypothesis 2 [10] for single copies. It concerns panel (a) in [11], not the broadcast experiment in panel (c). The distinction from a one-round all-POVM model matters, as illustrated by [12]. No party needs the other party's choices, its own future choices, the total depth or the final branch on which one may later condition.
+
+**Beyond finite lists.** For clarity, the rule also works for the usual continuous-outcome formulation (standard Borel records, measurable instruments and separable quantum memories). Arbitrary setting menus cause no difficulty since each step uses only the current choice. Here are details to avoid assuming that a single continuous record has positive probability.
+
+Maintain on Alice's side the completely positive prefix map $\Phi$ from the **initial qubit** to the current memory, normalized by $\operatorname{tr}\Phi(I/2)=1$. Its effect is $I+u\cdot\sigma$. Start with the identity map. For the next instrument $\mathcal I$ use as reference outcome law
+$$
+             p(B)=\operatorname{tr}[\mathcal I(B)\Phi(I/2)].
+$$
+Write $\mathcal I(d\xi)\Phi=p(d\xi)\Phi_\xi$ for normalized CP map densities. To see existence, take the positive Choi operator measure obtained by applying the composed maps to one half of a unit maximally entangled qubit pair. Its trace is $p$. Take scalar Radon–Nikodym derivatives of its countably many matrix entries in a fixed basis. Positivity on finite rational vectors and trace one (by monotone convergence of partial diagonal sums) hold simultaneously almost everywhere. They give positive trace-class Choi densities, hence normalized CP maps from the qubit. Measurable versions in the past parameters are obtained by ratios on refining finite generating partitions, using the scalar martingale convergence theorem for each entry, with a fixed normalized default on the exceptional set. Thus the effects $I+u_\xi\cdot\sigma$ have $\int u_\xi\,dp=u$.
+
+In (7) use averaged vertices $\int V_r(u_\xi)\,dp$ instead of finite sums. These exist since all vertices are continuous and bounded on the disk. Convexity and the same finite triangle rule give a measurable $T_\xi$ with $\int T_\xi\,dp=T$. Alice uses the probability kernel
+$$
+              p(d\xi)\, P_j(u_\xi,T_\xi)/P_j(u,T)
+$$
+and continues from $(\Phi_\xi,T_\xi)$, keeping one auxiliary point per plane. Null sets remain null. The product of reference kernels times the normalized prefix map gives the actual CP map measure by iteration, and the likelihood ratios telescope as before. Bob may simply simulate the instrument on the hidden state; equivalently one may use the same CP density construction for his prefixes. Equation (3) now holds for the joint density relative to the two reference laws. Integrating gives agreement on all transcript events, also with local measurable feedback.
+
 ## References
 
 1. [Physics Commons PC-281](https://openrsi.foundation/openrsi-physics/#commons/p/PC-281), statement and status.
@@ -163,3 +183,7 @@ In rows 1 and 2 this is a positive quadratic by $(|L_3|+1)^2<4L_4(L_2-10^5)$. In
 6. D. Titov, [PC-281 #2324](https://github.com/OpenRSI-Foundation/physics-commons/issues/2324), [Round-dependent time-ordered locality for entangled two-qubit Werner states](https://github.com/DTitovAI/physics-commons-research/blob/39b91c2c11d5ebe6c8913dfae6e6bbc445a72a2f/pc-281-sequential-split/proof.md) and [split lemma](https://github.com/DTitovAI/physics-commons-research/blob/39b91c2c11d5ebe6c8913dfae6e6bbc445a72a2f/pc-281-sequential-split/split.md).
 7. X. Zhang and Z. Cui, [review #2339](https://github.com/OpenRSI-Foundation/physics-commons/issues/2339), independent refinement of the depth-dependent bound.
 8. M. J. Renner, [Compatibility of Generalized Noisy Qubit Measurements](https://arxiv.org/abs/2309.12290), one-round comparison.
+9. [Physics Commons PC-7280](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7280), single-copy sequential measurements.
+10. J. Barrett, [Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality](https://arxiv.org/abs/quant-ph/0107045), Hypothesis 2 (final section).
+11. P. Sekatski and J. Pauwels, [All Entangled States are Nonlocal and Self-Testable in the Broadcast Scenario](https://arxiv.org/abs/2512.15656), introduction and Fig. 1(a).
+12. F. Hirsch, M. T. Quintino, J. Bowles and N. Brunner, [Genuine hidden quantum nonlocality](https://arxiv.org/abs/1307.4404), example of the distinction between one POVM and filtering.
